@@ -13,6 +13,8 @@ concurrency:
 jobs:
   build:
     runs-on: ubuntu-latest
+    outputs:
+      checksums: ${{ steps.checksums.outputs.files }}
     permissions:
       contents: read
     steps:
@@ -30,6 +32,14 @@ jobs:
       - run: npm run test:browser
         env:
           CHROMIUM_PATH: /usr/bin/google-chrome
+      - id: checksums
+        working-directory: dist
+        run: |
+          {
+            echo 'files<<END'
+            sha256sum index.html sw.js assets/*.js assets/*.css
+            echo 'END'
+          } >> "$GITHUB_OUTPUT"
       - uses: actions/upload-pages-artifact@v5
         with:
           path: dist
@@ -47,3 +57,27 @@ jobs:
     steps:
       - id: publish
         uses: actions/deploy-pages@v5
+
+  verify:
+    needs: [build, deploy]
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Verify the published HTML, scripts and styles
+        env:
+          FILES: ${{ needs.build.outputs.checksums }}
+          SITE: https://gandizzle.github.io/ffvi-gm-companion/
+        run: |
+          mkdir -p assets
+          test -n "$FILES"
+          for attempt in {1..12}; do
+            while read -r digest file; do
+              path="$file"
+              if [[ "$file" == index.html ]]; then path=""; fi
+              curl --fail --silent --show-error --max-time 20 \
+                "$SITE$path?release=$GITHUB_SHA" -o "$file" || break
+            done <<< "$FILES"
+            if sha256sum --check <<< "$FILES"; then exit 0; fi
+            sleep 10
+          done
+          exit 1
