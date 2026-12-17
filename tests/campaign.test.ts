@@ -1,0 +1,68 @@
+import { it, expect } from "vitest";
+import {
+  pages,
+  byId,
+  scenes,
+  library,
+  groupTitles,
+  search,
+} from "../src/content";
+import { initial, decode, markdown } from "../src/state";
+
+it("keeps stable unique references and playable links", () => {
+  expect(new Set(pages.map((p) => p.id)).size).toBe(pages.length);
+  for (const id of library) expect(byId[id]).toBeDefined();
+  for (const p of pages) {
+    if (p.session) expect(byId[p.session]).toBeDefined();
+    for (const [, id] of p.body.matchAll(/\]\(#([^)]+)\)/g))
+      expect(byId[id] ?? groupTitles[id], p.id + " → " + id).toBeDefined();
+  }
+});
+it("distinguishes the prologue, current scenes and distant intentions", () => {
+  expect(byId.S00.status).toBe("Completed");
+  expect(byId.S01.status).toBe("Working prep");
+  expect(byId.roadmap.body.match(/^\d+\. /gm)).toHaveLength(16);
+  expect(scenes.filter((p) => p.session === "S01").map((p) => p.id)).toEqual([
+    "S01-A1",
+    "S01-A2",
+    "S01-A3",
+    "S01-A4",
+  ]);
+  for (const p of scenes) expect(p.body).toContain("> ");
+  expect(byId.S01.questions).toHaveLength(10);
+  expect(search("crackling of a fire")[0].id).toBe("S01-A1");
+});
+it("keeps the directive player-safe and identifies experimental mechanics", () => {
+  expect(byId.directive.body).toContain("alive to Vector");
+  expect(byId.directive.body).not.toMatch(/\bespers?\b/i);
+  for (const p of pages.filter((p) => p.stats))
+    expect(p.status).toBe("Unplaytested homebrew");
+  expect(byId.tactics.clock?.stages.length).toBe(5);
+});
+it("round trips live data using IDs independent of wording", () => {
+  const state = initial();
+  state.notes["S01.session-notes"] = "Negotiated";
+  state.checks["S01-A3"] = true;
+  state.trackers[0].value = 4;
+  expect(decode(JSON.stringify(state))).toEqual(state);
+  expect(markdown(state)).toContain("Everyone lost consciousness.");
+  expect(markdown(state)).toContain("Negotiated");
+  expect(markdown(state, "S00")).not.toContain("Negotiated");
+});
+it("rejects malformed or incompatible saves", () => {
+  const s = initial();
+  for (const bad of [
+    { version: 2 },
+    { fear: 13 },
+    { fear: -1 },
+    { checks: [] },
+    { notes: { test: 123 } },
+    { fighters: [...s.fighters, ...s.fighters] },
+    { fighters: [{ ...s.fighters[0], hp: 100 }] },
+    { fighters: [{ ...s.fighters[0], ref: "bogus" }] },
+    { trackers: [{ ...s.trackers[0], value: 5 }] },
+  ]) {
+    expect(() => decode(JSON.stringify({ ...s, ...bad }))).toThrow();
+  }
+  expect(() => decode("{")).toThrow();
+});

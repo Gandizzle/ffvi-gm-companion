@@ -1,0 +1,238 @@
+import { useState, useEffect } from "react";
+import {
+  Clock3,
+  MapPin,
+  Layers,
+  Users,
+  BookOpen,
+  Map as MapIcon,
+  NotebookPen,
+  LayoutList,
+  ChevronDown,
+  ChevronsDownUp,
+  ChevronsUpDown,
+  Circle,
+  CircleCheck,
+  MessagesSquare,
+  Compass,
+  Swords,
+  ChevronRight,
+  ChevronLeft,
+  Link as LinkIcon,
+} from "lucide-react";
+import { type Page, byId, sessions, scenes } from "./content";
+import { useStore } from "./store";
+import { Body, Notes, Checks } from "./Reader";
+import { Atlas } from "./Atlas";
+
+const tabs = [
+  ["overview", "Overview", LayoutList],
+  ["scenes", "Scenes", BookOpen],
+  ["map", "Map", MapIcon],
+  ["notes", "Notes", NotebookPen],
+] as const;
+export function Session({
+  page,
+  route,
+  revisit,
+}: {
+  page: Page;
+  route: string;
+  revisit: number;
+}) {
+  const list = scenes.filter((p) => p.session === page.id);
+  const current = byId[route]?.session ? route : "";
+  const tab = route.split("/")[1] || (list.length ? "scenes" : "overview");
+  const [expanded, set] = useState<string[]>([current || list[0]?.id]);
+  const { data, save } = useStore();
+  const complete = list.filter((p) => data.checks[p.id]).length;
+  const index = sessions.indexOf(page);
+  useEffect(() => {
+    if (current) {
+      set((prev) => (prev.includes(current) ? prev : [...prev, current]));
+      const frame = requestAnimationFrame(() =>
+        document
+          .getElementById("scene-" + current)
+          ?.scrollIntoView({ block: "start" }),
+      );
+      return () => cancelAnimationFrame(frame);
+    }
+  }, [current, revisit]);
+  return (
+    <>
+      <div className="hero">
+        <div className="heroInner">
+          <div className="caps">
+            <span className="ornament" />
+            Session {page.id.slice(1)}
+            <span className="status">{page.status}</span>
+          </div>
+          <h1>{page.title}</h1>
+          <div className="meta">
+            <span>
+              <MapPin />
+              {page.location}
+            </span>
+            <span>
+              <Layers />
+              Level {page.level}
+            </span>
+            {page.duration && (
+              <span>
+                <Clock3 />
+                {page.duration}
+              </span>
+            )}
+            {page.party && (
+              <span title={page.party.join(" · ")}>
+                <Users />
+                {page.party.length} PCs
+              </span>
+            )}
+          </div>
+        </div>
+      </div>
+      <nav className="tabs">
+        {tabs
+          .filter(([id]) => list.length || !["scenes", "map"].includes(id))
+          .map(([id, label, Icon]) => (
+            <a
+              key={id}
+              className={tab === id ? "selected" : ""}
+              href={"#" + page.id + "/" + id}
+            >
+              <Icon />
+              {label}
+            </a>
+          ))}
+      </nav>
+      <div className="reading">
+        {tab === "overview" && (
+          <>
+            <Checks page={page} />
+            <Body page={page} />
+          </>
+        )}
+        {tab === "notes" && <Notes session={page} />}
+        {tab === "map" && <Atlas />}
+        {tab === "scenes" && (
+          <>
+            <div className="sceneBar row">
+              <div className="sceneProgress">
+                <span className="caps">Scenes</span>
+                <small>
+                  {complete} / {list.length}
+                </small>
+              </div>
+              <div className="actions">
+                <button onClick={() => set(list.map((p) => p.id))}>
+                  <ChevronsUpDown />
+                  Expand all
+                </button>
+                <button onClick={() => set([])}>
+                  <ChevronsDownUp />
+                  Collapse all
+                </button>
+              </div>
+            </div>
+            {list.map((p) => {
+              const active = expanded.includes(p.id);
+              const done = data.checks[p.id];
+              const Type = p.kind?.includes("Combat")
+                ? Swords
+                : p.kind === "Social"
+                  ? MessagesSquare
+                  : Compass;
+              return (
+                <article
+                  key={p.id}
+                  id={"scene-" + p.id}
+                  className={
+                    "scene " + (active ? "opened " : "") + (done ? "done" : "")
+                  }
+                >
+                  <div className="sceneHead">
+                    <button
+                      className="sceneToggle"
+                      aria-expanded={active}
+                      onClick={() =>
+                        set(
+                          active
+                            ? expanded.filter((i) => i !== p.id)
+                            : [...expanded, p.id],
+                        )
+                      }
+                    >
+                      <span className="diamond">
+                        <span>{p.id.split("-")[1]}</span>
+                      </span>
+                      <span className="sceneTitle">
+                        <strong>{p.title}</strong>
+                        <span className="sub">
+                          <span className="kind">
+                            <Type />
+                            {p.kind}
+                          </span>
+                          <span>
+                            <Clock3 />
+                            {p.duration}
+                          </span>
+                        </span>
+                      </span>
+                      <ChevronDown className={active ? "flip" : ""} />
+                    </button>
+                    <button
+                      className="icon mark"
+                      aria-label={(done ? "Reopen " : "Complete ") + p.title}
+                      title={done ? "Mark incomplete" : "Mark complete"}
+                      onClick={() =>
+                        save({ checks: { ...data.checks, [p.id]: !done } })
+                      }
+                    >
+                      {done ? <CircleCheck /> : <Circle />}
+                    </button>
+                  </div>
+                  {active && (
+                    <div className="sceneBody">
+                      <Body page={p} />
+                      <div className="row sceneFoot">
+                        <a href={"#" + p.id}>
+                          <LinkIcon size={15} />
+                          {p.id}
+                        </a>
+                        <button
+                          className="btn"
+                          onClick={() =>
+                            save({ checks: { ...data.checks, [p.id]: !done } })
+                          }
+                        >
+                          <CircleCheck />
+                          {done ? "Reopen scene" : "Mark complete"}
+                        </button>
+                      </div>
+                    </div>
+                  )}
+                </article>
+              );
+            })}
+          </>
+        )}
+        <nav className="pager row">
+          {index > 0 ? (
+            <a href={"#" + sessions[index - 1].id}>
+              <ChevronLeft /> {sessions[index - 1].title}
+            </a>
+          ) : (
+            <span />
+          )}
+          {index < sessions.length - 1 && (
+            <a href={"#" + sessions[index + 1].id}>
+              {sessions[index + 1].title}
+              <ChevronRight />
+            </a>
+          )}
+        </nav>
+      </div>
+    </>
+  );
+}

@@ -1,0 +1,9 @@
+node_modules/
+dist/
+*.local
+.env*
+*.log
+*.tsbuildinfo
+ffvi-backup*.json
+playwright-report/
+test-results/
