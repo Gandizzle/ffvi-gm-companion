@@ -62,6 +62,7 @@ export const library = [
   "mysteries",
   "foreshadowing",
   "history",
+  "best-practices",
   "template",
   "tactics",
 ];

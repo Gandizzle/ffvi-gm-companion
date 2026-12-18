@@ -98,7 +98,7 @@ function Sidebar({
                       key={p.id}
                       href={"#" + p.id}
                       className={
-                        (route === p.id ||
+                        (route.split("/")[0] === p.id ||
                         (!i && (route === s.id || route === s.id + "/scenes"))
                           ? "current "
                           : "") + (data.checks[p.id] ? "finished" : "")
@@ -215,7 +215,8 @@ function App() {
       setDrawer("");
       open("");
       setRoute(getRoute());
-      if (!byId[getRoute()]?.session) main.current?.scrollTo(0, 0);
+      if (!byId[getRoute().split("/")[0]]?.session)
+        main.current?.scrollTo(0, 0);
     }
     function keyboard(e: KeyboardEvent) {
       if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") {

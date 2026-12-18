@@ -13,4 +13,9 @@ checks:
   returners: 'Returners: Arvis and the sealed introduction.'
 ---
 
-Record delivery when the players encounter each clue. Use another source if a scene is bypassed. A clue is not a conclusion. Do not hide essential information behind mandatory successful rolls.
+> [!GM]
+> - **Research** · The [elder’s account](#S01-A1/bargain) works even on immediate departure. [The written order](#S01-A3/orders) adds Vector and Kefka.
+> - **Doma** · Compare the [workshop map](#S01-A2/workshop) with [Marta’s rumors](#S01-A2/caravan).
+> - **Magic** · [Unidentified residue](#S01-A2/workshop) and the [mine incident](#S01-A2/mines) invite questions. Let them remain questions.
+
+Record delivery when the players encounter each clue. Use another credible source if a scene is bypassed. A clue is not a conclusion. Do not hide essential information behind mandatory successful rolls.

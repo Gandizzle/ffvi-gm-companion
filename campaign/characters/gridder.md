@@ -4,6 +4,9 @@ title: Gridder
 status: Established PC
 ---
 
+> [!NPC]
+> **Session 1 prep** · Name Arvis privately. Gridder can spot [the cache](#S01-A2/workshop) or [signal his contact](#S01-A3/openings) without announcing his affiliation. Let him decide what to risk.
+
 FFVI counterpart: Locke.
 
 - Rogue.

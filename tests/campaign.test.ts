@@ -8,14 +8,49 @@ import {
   search,
 } from "../src/content";
 import { initial, decode, markdown } from "../src/state";
+import { noteKinds } from "../src/adventureMarkdown";
 
 it("keeps stable unique references and playable links", () => {
   expect(new Set(pages.map((p) => p.id)).size).toBe(pages.length);
   for (const id of library) expect(byId[id]).toBeDefined();
   for (const p of pages) {
     if (p.session) expect(byId[p.session]).toBeDefined();
-    for (const [, id] of p.body.matchAll(/\]\(#([^)]+)\)/g))
-      expect(byId[id] ?? groupTitles[id], p.id + " → " + id).toBeDefined();
+    const targets = [...p.body.matchAll(/^#{2,3} .* \{#([a-z0-9-]+)\}$/gm)].map(
+      (m) => m[1],
+    );
+    expect(new Set(targets).size, p.id + " duplicate heading keys").toBe(
+      targets.length,
+    );
+    for (const [, link] of p.body.matchAll(/\]\(#([^)]+)\)/g)) {
+      const [id, section] = link.split("/");
+      const context = p.id + " → " + link;
+      expect(byId[id] ?? groupTitles[id], context).toBeDefined();
+      if (link.includes("/")) {
+        expect(byId[id]?.session, context).toBeDefined();
+        expect(link, context).toMatch(/^[\w-]+\/[a-z0-9-]+$/);
+        expect(byId[id].body, context).toMatch(
+          new RegExp("^#{2,3} .* \\{#" + section + "\\}$", "m"),
+        );
+      }
+    }
+  }
+});
+it("keeps GM markers separate from narration and player handouts", () => {
+  for (const p of pages) {
+    for (const marker of p.body
+      .split("\n")
+      .filter((line) => line.startsWith("> [!"))) {
+      expect(
+        noteKinds.map((k) => "> [!" + k + "]"),
+        p.id,
+      ).toContain(marker);
+    }
+    if (p.group === "handouts") expect(p.body).not.toContain("> [!");
+  }
+  for (const scene of scenes.filter((p) => p.session === "S01")) {
+    expect(scene.body, scene.id).toMatch(/^> \[!GM\]$/m);
+    expect(scene.body, scene.id).toMatch(/^> (?!\[!).+/m);
+    expect(scene.body, scene.id).toMatch(/^> .*\]\(#S01-A\d/m);
   }
 });
 it("distinguishes the prologue, current scenes and distant intentions", () => {

@@ -4,4 +4,7 @@ title: Castle Figaro
 status: Intended destination
 ---
 
-[Torvak](#torvak)’s desert fortress. Machinery and metal imports foreshadow the mechanisms at the gates. [Closing narration](#S01-A4) · [Next session](#S02).
+> [!PLACE]
+> **[Castle gates](#S01-A4/gates)** · Travelers get a question, a recognized king gets a salute, visible Imperial armor gets a warning.
+
+[Torvak](#torvak)’s desert fortress. Machinery and metal imports foreshadow the mechanisms at the gates. [Next session](#S02).

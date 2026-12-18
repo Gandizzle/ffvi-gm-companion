@@ -4,6 +4,7 @@ title: Marta
 status: Working prep
 ---
 
-Original NPC. Blunt, practical merchant and stablekeeper. Has a chocobo-drawn wagon heading toward Figaro. Offers a legitimate escape route and knows rumors about troop movements near Doma.
+> [!NPC]
+> **Blunt, practical.** Put a rope in someone’s hands while talking. Offer a [ride to Figaro](#S01-A2/caravan) for help with the load or escort. Leaves at the shift bell unless they make an arrangement.
 
-[Town square](#S01-A2) · Needs to leave before the road closes. May trade passage for an escort.
+Original merchant and stablekeeper. She wants her chocobo wagon clear of the shift traffic. The road stays open. She has invoices for Figaro’s metal imports and rumors from carters about troops near Doma.

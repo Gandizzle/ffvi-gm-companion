@@ -6,13 +6,35 @@ Use the current campaign tree and [changelog](../CHANGELOG.md). The [handover](.
 
 ## Campaign records
 
-The build reads Markdown under campaign/ with YAML between opening and closing lines of three hyphens. Use the existing records as examples. Keep IDs unique and permanent. Each record needs id, title and status. Use plain Markdown without embedded HTML. Blockquotes become read-aloud boxes, including their optional focus view. Start each paragraph with > and separate them with a line containing just >.
+The build reads Markdown under campaign/ with YAML between opening and closing lines of three hyphens. Use the existing records as examples. Keep IDs unique and permanent. Each record needs id, title and status. Use plain Markdown without embedded HTML. Read [Campaign Creation Best Practices](../campaign/creation-best-practices.md) for the table and continuity checks.
 
 - Link to a record with `[Arvis](#arvis)`. Linked references open in place. A scene link like `[the yard](#S01-A3)` opens the adventure at that scene.
 - For sessions use S followed by two digits. Include level, location, duration, party, checks keyed by stable IDs and questions. Copy the [preparation template](../campaign/sessions/session-template.md). For scenes set session to the parent ID, supply kind and duration, and use filenames that sort into reading order.
 - Store shared people and opponents once under characters/, npcs/ and adversaries/. The stats object supplies combat controls. Use handouts/ only for fully player-facing text. Personal maps stay off the server. No World of Ruin map is published.
 - The runner loads session and scene files automatically. The Campaign Bible index is ordered in src/content.ts. Add top-level reference IDs there. Page status distinguishes decisions, history, proposals, open questions, outlines and working prep.
 - For the first session use [overview](../campaign/sessions/01-escape-from-narshe/index.md), [tactics](../campaign/sessions/01-escape-from-narshe/tactics.md), [foreshadowing](../campaign/foreshadowing.md) and [the yard](../campaign/locations/yard.md). Keep the rescue optional.
+
+## Quick Notes and section links
+
+Keep unboxed prose for prep. The Scenes switch hides that prose while keeping headings and colored boxes. Use top-level Markdown blockquotes, with an empty line between separate boxes. An unmarked quote is **read aloud** and can be enlarged. Keep GM information out of it. Put the GM marker alone on the first quoted line and prefix every line in the box with `>`.
+
+```md
+### Meeting the officer {#parley}
+
+> [!NPC]
+> **Voss** wants evidence. Ask what the party offers and how he can check it.
+
+> “You want your mechanic. I need to account for a missing subject.”
+
+> [!GM]
+> If Vesper is in sight, jump to [recognition](#S01-A3/recognition).
+
+Explain the reasons for his decision here in ordinary prep text.
+```
+
+Use `[!GM]` for the GM’s next action, `[!PLACE]` for locations and clues, `[!NPC]` for character cues and `[!PRESSURE]` for time, threats and consequences. A bare quoted line between quoted paragraphs keeps them in one box. Check both display modes and keep handouts free of GM notes.
+
+Give a scene’s level-two or level-three heading a unique key like `{#parley}` at the end, using lowercase letters, numbers and hyphens. Link with `[negotiate](#S01-A3/parley)`. Keep the key stable when titles change. Test from a different scene while the destination is collapsed. The engine handles the markup in src/adventureMarkdown.ts.
 
 ## Engine and storage
 

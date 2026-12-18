@@ -1,6 +1,88 @@
 import { test, expect, type Page } from "@playwright/test";
 const btn = (p: Page, name: string) =>
   p.getByRole("button", { name, exact: true });
+test("Quick Notes preserve links and narration while hiding prep", async ({
+  page: p,
+}) => {
+  await p.goto("./#S01-A1/bargain");
+  const prep = p.locator("#scene-S01-A1-bargain ~ p").first();
+  await expect(prep).toBeVisible();
+  const filter = btn(p, "Quick Notes only");
+  await filter.click();
+  await expect(prep).toBeHidden();
+  await expect(filter).toHaveAttribute("aria-pressed", "true");
+  const cue = p.getByRole("note", { name: "GM only · Pressure" }).first();
+  await cue.getByRole("link", { name: "offer Voss terms" }).click();
+  await expect(p.locator("#scene-S01-A3-parley")).toBeInViewport();
+  const scene = p.locator("#scene-S01-A3");
+  await expect(
+    scene.locator(".quickNote button[aria-label='Focus narration']"),
+  ).toHaveCount(0);
+  await expect(scene).not.toContainText("[!");
+  await expect(scene).not.toContainText("{#");
+  const cards = ["GM cue", "Location", "Character", "Pressure"].map((label) =>
+    scene.getByRole("note", { name: "GM only · " + label }).first(),
+  );
+  const narration = scene
+    .locator("blockquote")
+    .filter({ hasText: "You want your mechanic" });
+  const accents = await Promise.all(
+    [...cards, narration].map((c) =>
+      c.evaluate((el) => getComputedStyle(el).borderLeftColor),
+    ),
+  );
+  expect(new Set(accents).size).toBe(5);
+  await narration.getByRole("button", { name: "Focus narration" }).click();
+  const focus = p.getByRole("dialog", { name: "Read aloud" });
+  await expect(focus).toContainText("You want your mechanic");
+  await expect(focus).not.toContainText("GM only");
+  await expect(focus).not.toContainText("Real leverage");
+  await p.keyboard.press("Escape");
+  await scene
+    .getByRole("button", { name: "Voss", exact: true })
+    .first()
+    .click();
+  const reference = p.getByRole("dialog", { name: "Lieutenant Voss" });
+  await expect(reference.getByRole("note")).toContainText("the subject");
+  await reference
+    .getByRole("link", { name: "deal for evidence or passage" })
+    .click();
+  await expect(reference).toHaveCount(0);
+  await expect(p.locator("#scene-S01-A3-parley")).toBeInViewport();
+  await filter.click();
+  await expect(scene.locator("#scene-S01-A3-parley ~ p").first()).toBeVisible();
+});
+
+test("a phone can jump past collapsed scenes to specific alternatives", async ({
+  page: p,
+}) => {
+  await p.setViewportSize({ width: 320, height: 710 });
+  await p.goto("./#S01/overview");
+  await p.getByRole("link", { name: "Marta’s wagon" }).click();
+  const destination = p.locator("#scene-S01-A2-caravan");
+  await expect(destination).toBeInViewport();
+  await expect(destination).toBeFocused();
+  expect(
+    await destination.evaluate(
+      (e) =>
+        e.getBoundingClientRect().top >=
+        document.querySelector(".sceneBar")!.getBoundingClientRect().bottom,
+    ),
+  ).toBe(true);
+  await btn(p, "Quick Notes only").click();
+  await p
+    .locator("#scene-S01-A2")
+    .getByRole("link", { name: "south", exact: true })
+    .click();
+  await expect(p.locator("#scene-S01-A4 .sceneHead")).toBeInViewport();
+  await expect(p.locator("#scene-S01-A3 .sceneBody")).toHaveCount(0);
+  await btn(p, "Expand all").click();
+  expect(
+    await p.locator("main").evaluate((el) => el.scrollWidth - el.clientWidth),
+  ).toBe(0);
+  await p.reload();
+  await expect(p.locator("#scene-S01-A4 .sceneHead")).toBeInViewport();
+});
 test("run scenes, open references and record prep", async ({ page: p }) => {
   await p.goto("./");
   await expect(

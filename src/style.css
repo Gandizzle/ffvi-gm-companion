@@ -625,8 +625,12 @@ main {
   padding: 24px var(--pad) 5px;
 }
 .sceneBar {
-  margin: 0 0 18px;
-  min-height: 26px;
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  background: var(--bg);
+  margin: -12px 0 4px;
+  padding: 6px 0;
 }
 .sceneProgress {
   gap: 11px;
@@ -645,6 +649,44 @@ main {
 }
 .sceneBar .actions {
   gap: 18px;
+}
+.sceneBar button {
+  min-height: 36px;
+}
+.sceneBar .quickFilter {
+  gap: 8px;
+  margin-right: auto;
+  margin-left: 10px;
+}
+.quickFilter span {
+  width: 27px;
+  padding: 2px;
+  border-radius: 12px;
+  background: var(--edge);
+}
+.quickFilter span::after {
+  content: "";
+  display: block;
+  width: 11px;
+  height: 11px;
+  background: currentColor;
+  border-radius: 50%;
+}
+.quickFilter[aria-pressed="true"] {
+  color: var(--gold);
+}
+.quickFilter[aria-pressed="true"] span {
+  background: #614a29;
+}
+.quickFilter[aria-pressed="true"] span::after {
+  margin-left: auto;
+}
+.quickOnly > :not(blockquote, .quickNote, h2, h3) {
+  display: none;
+}
+.scene,
+.sceneBody [id] {
+  scroll-margin-top: 48px;
 }
 .sceneBar button,
 .sceneFoot a {
@@ -795,6 +837,62 @@ main {
   text-decoration-style: dotted;
   text-decoration-color: #aa8b57;
   text-underline-offset: 4px;
+}
+.prose a {
+  text-decoration: underline;
+  text-decoration-color: #aa8b57;
+  text-underline-offset: 4px;
+}
+.quickNote {
+  --accent: #7ad8c4;
+  --tint: #18312f;
+  background: linear-gradient(
+    105deg,
+    var(--tint),
+    color-mix(in srgb, var(--tint), var(--surface) 45%)
+  );
+  border: 1px solid color-mix(in srgb, var(--accent) 28%, var(--tint));
+  border-left: 3px solid var(--accent);
+  border-radius: 7px;
+  padding: 13px 18px 15px;
+  margin: 16px 0;
+  color: #e3eaf3;
+  font-size: 16px;
+  line-height: 1.48;
+}
+.quickNote.PLACE {
+  --accent: #8ec5ff;
+  --tint: #1c3047;
+}
+.quickNote.NPC {
+  --accent: #c7abfa;
+  --tint: #302743;
+}
+.quickNote.PRESSURE {
+  --accent: #ffa28d;
+  --tint: #3c272b;
+}
+.quickNote .row {
+  margin-bottom: 7px;
+}
+.quickNote .caps,
+.quickNote li::marker {
+  color: var(--accent);
+}
+.quickNote small {
+  font-size: 12px;
+  color: #bec7d6;
+}
+.quickNote strong {
+  color: #fff;
+}
+.quickNote p,
+.quickNote ul {
+  margin: 0;
+}
+.quickNote p + p,
+.quickNote p + ul {
+  margin-top: 6px;
 }
 blockquote,
 .focus {
@@ -1410,21 +1508,30 @@ dialog.focus section {
     padding-top: 16px;
   }
   .sceneBar {
-    margin-bottom: 12px;
+    margin-top: -10px;
   }
   .sceneProgress {
     gap: 6px;
   }
   .sceneBar .actions {
-    gap: 11px;
-  }
-  .sceneBar button {
-    font-size: 13px;
-    min-height: 36px;
     gap: 3px;
   }
+  .sceneBar .quickFilter {
+    margin-left: 0;
+  }
+  .sceneBar .actions button {
+    width: 38px;
+    min-height: 40px;
+  }
+  .sceneBar .actions button span {
+    display: none;
+  }
   .sceneBar svg {
-    width: 14px;
+    width: 19px;
+    height: 19px;
+  }
+  .quickNote {
+    padding: 12px 14px;
   }
   .sceneToggle {
     padding: 17px 12px 17px 19px;
@@ -1521,9 +1628,6 @@ dialog.focus section {
   }
   .sceneBody {
     padding-inline: 9px;
-  }
-  .sceneBar {
-    padding: 0 4px;
   }
 }
 @media (max-width: 360px) {

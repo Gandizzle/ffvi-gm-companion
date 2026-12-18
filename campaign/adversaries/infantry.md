@@ -12,8 +12,9 @@ stats:
   weapon: Imperial Saber · Melee · 1d6+2 physical
 ---
 
-**Motives** · Follow orders, bring Vesper back alive, protect fellow soldiers, survive.
+> [!NPC]
+> **Infantry** · Follow orders, bring Vesper back alive, protect fellow soldiers, survive. Only the returning pilot knows his face at first.
 
 **Detain — Action.** Mark a Stress to attempt a grapple in Melee. The target makes a Strength or Agility Reaction Roll (11). On a failure, they are Restrained until the soldier releases them, is forced away or someone breaks the grip. Under pressure, a Strength or Finesse action against Difficulty 11 can free them. This move deals no damage.
 
-**Tactics** · Guard the prisoner, call for help or block a door. A lone soldier backs down when cut off. Use the [recognition beat](#S01-A3) before committing to a strike.
+**Tactics** · Guard the prisoner, call for help or block a door. A lone soldier backs down when cut off. Check [recognition](#S01-A3/recognition) before committing to a strike.

@@ -1,13 +1,13 @@
 # Final Fantasy VI · GM Companion
 
-[Open the companion](https://gandizzle.github.io/ffvi-gm-companion/) · [Campaign overview](campaign/overview.md) · [Authoring guide](docs/authoring.md) · [Changelog](CHANGELOG.md)
+[Open the companion](https://gandizzle.github.io/ffvi-gm-companion/) · [Campaign overview](campaign/overview.md) · [Campaign Creation Best Practices](campaign/creation-best-practices.md) · [Authoring guide](docs/authoring.md) · [Changelog](CHANGELOG.md)
 
 An unofficial, noncommercial Daggerheart campaign notebook and GM screen. It runs in a browser with no account, backend or local installation. The public site contains spoilers. It is not affiliated with Square Enix, Darrington Press or Critical Role.
 
 ## At the table
 
 1. Start in **Escape from Narshe**. Review the Overview checklist. Confirm the current Fear carried over from the prologue. Four is an initial placeholder for the four starting characters.
-2. Use the scene list, narration focus button and linked references. Ctrl/⌘ K searches campaign files. Gold scene markers indicate the selected link. Green marks mean completed on this device.
+2. Read the plain text during prep. In **Scenes**, switch on **Quick Notes only** to keep headings, narration and live cues. Gold is safe to read aloud. Teal cues, blue locations, violet characters and coral pressure notes are labeled GM only. Follow a section link to open its scene at the relevant decision. Ctrl/⌘ K searches campaign files.
 3. **GM Tools** contains Fear, manual clocks and the combat roster. HP and Stress show unmarked slots remaining. Use minus to mark a slot and plus to clear it. Expand an adversary for its attack, thresholds, full features or removal. Use the encounter plus to add the armor or an extra guard. The custom departure clock advances only when warranted.
 4. Use **Map** to zoom, drag or open a player view. **Handouts** can also be presented in a new tab. Avoid showing private local images or unrevealed material. Presentation is a convenience, never an access control.
 5. Open **Notes** and expand continuity fields. Export Markdown for review. Only approved history belongs in Git.

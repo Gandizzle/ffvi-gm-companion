@@ -5,6 +5,10 @@ import {
   X,
   Maximize2,
   BookOpen,
+  Compass,
+  MapPin,
+  MessageCircle,
+  Hourglass,
   ChevronRight,
   ExternalLink,
   Download,
@@ -23,6 +27,7 @@ import {
   library,
   groupTitles,
 } from "./content";
+import { adventureMarkdown, type NoteKind } from "./adventureMarkdown";
 import { fields, fieldId, download, markdown, decode, key } from "./state";
 import { useStore } from "./store";
 
@@ -65,8 +70,40 @@ export function Modal({
     </dialog>
   );
 }
-function Quote({ children }: { children?: ReactNode }) {
+const quickNotes = {
+  GM: { label: "GM cue", Icon: Compass },
+  PLACE: { label: "Location", Icon: MapPin },
+  NPC: { label: "Character", Icon: MessageCircle },
+  PRESSURE: { label: "Pressure", Icon: Hourglass },
+};
+
+function Quote({
+  children,
+  className,
+}: {
+  children?: ReactNode;
+  className?: string;
+}) {
   const [focus, set] = useState(false);
+  if (className) {
+    const { label, Icon } = quickNotes[className as NoteKind] ?? quickNotes.GM;
+    return (
+      <aside
+        className={"quickNote " + className}
+        role="note"
+        aria-label={"GM only · " + label}
+      >
+        <div className="row">
+          <span className="caps">
+            <Icon size={16} />
+            {label}
+          </span>
+          <small>GM only</small>
+        </div>
+        {children}
+      </aside>
+    );
+  }
   return (
     <blockquote>
       <div className="row">
@@ -91,12 +128,18 @@ function Quote({ children }: { children?: ReactNode }) {
     </blockquote>
   );
 }
-export function Body({ page }: { page: Page }) {
+export function Body({
+  page,
+  quickOnly = false,
+}: {
+  page: Page;
+  quickOnly?: boolean;
+}) {
   const { open } = useStore();
   return (
-    <div className="prose">
+    <div className={quickOnly ? "prose quickOnly" : "prose"}>
       <Markdown
-        remarkPlugins={[gfm]}
+        remarkPlugins={[gfm, [adventureMarkdown, page.id]]}
         components={{
           blockquote: Quote,
           a: ({ href, children }) => {

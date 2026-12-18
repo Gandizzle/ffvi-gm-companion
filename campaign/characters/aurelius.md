@@ -4,6 +4,9 @@ title: Aurelius Vesper
 status: Established PC
 ---
 
+> [!NPC]
+> **Session 1 prep** · Let him decide what he remembers and [what he does first](#S01-A1/freedom). The others saw his strength. They have no confirmation of magic or his heritage.
+
 FFVI counterpart: Terra, but male.
 
 - Wizard.

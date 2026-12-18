@@ -4,6 +4,7 @@ title: Lieutenant Voss
 status: Working prep
 ---
 
-Original NPC. Formal, disciplined Imperial recovery officer. Wants Aurelius returned alive and fears disappointing Kefka. Refers to Aurelius as an asset or subject. Does not necessarily know his true heritage.
+> [!NPC]
+> **Formal and precise.** Calls Aurelius “the subject.” Fears failing Kefka. If Vesper is identified, stop the train and demand a live surrender. Otherwise [deal for evidence or passage](#S01-A3/parley).
 
-[Freight yard](#S01-A3) · Carries orders. [Officer statistics](#officer). Bargain if doing so protects the recovery mission.
+Original Imperial recovery officer. He brought two guards from the eastern rail post after a distress flare. The pilot can identify the king and Vesper. Voss has [orders](#S01-A3/orders), a clipped contact and a witness. He lacks the subject’s location, knowledge of his heritage and any proof of Returner involvement. [Officer statistics](#officer).

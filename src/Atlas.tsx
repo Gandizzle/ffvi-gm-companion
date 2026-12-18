@@ -33,7 +33,7 @@ function Yard({ player }: { player: boolean }) {
       <rect width="800" height="540" fill="url(#grid)" />
       <g stroke="#9ab2c2" fill="#1e3141" strokeWidth="2">
         <path
-          d="M32 262V32H768V260M32 323V493H344M456 493H768V323"
+          d="M32 262V32H768V170M32 323V493H344M456 493H768V323"
           fill="none"
           strokeDasharray="8 4"
         />
@@ -41,6 +41,17 @@ function Yard({ player }: { player: boolean }) {
         <rect x="530" y="60" width="190" height="100" rx="3" />
         <path d="M270 93H530V127H270Z" />
         <path d="M290 93v34m24 0V93m172 0v34m24 0V93" />
+        <rect
+          x="400"
+          y="178"
+          width="400"
+          height="28"
+          fill="url(#ties)"
+          stroke="none"
+        />
+        <path d="M400 183H800M400 201H800" />
+        <rect x="310" y="164" width="180" height="45" rx="4" fill="#354551" />
+        <path d="M325 164v45m150 0v-45" />
         <rect y="254" width="800" height="34" fill="url(#ties)" stroke="none" />
         <path d="M0 260H800M0 282H800" />
         {[65, 133, 201].map((x) => (
@@ -63,7 +74,7 @@ function Yard({ player }: { player: boolean }) {
           <circle cx="400" cy="266" r="28" />
         </g>
         <path
-          d="M706 384V327H500V200H332"
+          d="M706 384V327H500V222H462"
           stroke="#bc8862"
           strokeWidth="7"
           fill="none"
@@ -83,6 +94,9 @@ function Yard({ player }: { player: boolean }) {
         </text>
         <text x="400" y="116">
           Raised catwalk
+        </text>
+        <text x="400" y="192">
+          Flatcar
         </text>
         <text x="160" y="238">
           Mine carts
@@ -116,8 +130,8 @@ function Yard({ player }: { player: boolean }) {
             {(
               [
                 [255, 183, "V"],
-                [656, 186, "G2"],
-                [465, 220, "P"],
+                [698, 157, "G2"],
+                [466, 233, "P"],
                 [493, 399, "G1"],
               ] as const
             ).map(([x, y, id]) => (

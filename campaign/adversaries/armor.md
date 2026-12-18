@@ -12,7 +12,8 @@ stats:
   weapon: Magitek Cannon · Far · 1d8+2 magic
 ---
 
-**Motive** · Cover withdrawal. Starts inactive, leaking steam. Only use these stats once a pilot engages. The crew can abandon a failing machine.
+> [!PRESSURE]
+> **Cover withdrawal.** Starts inactive, leaking steam. Only use these stats once a pilot engages. The crew can abandon a failing machine. [Yard complications](#S01-A3/conflict).
 
 **Mechanical Stomp — Action.** Attack one target in Melee. On a hit deal 1d6+2 physical damage and push them to Very Close. Leave a route to safety.
 

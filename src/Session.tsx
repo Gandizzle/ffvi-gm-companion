@@ -1,4 +1,4 @@
-import { useState, useEffect } from "react";
+import { useState, useLayoutEffect } from "react";
 import {
   Clock3,
   MapPin,
@@ -21,6 +21,7 @@ import {
   Link as LinkIcon,
 } from "lucide-react";
 import { type Page, byId, sessions, scenes } from "./content";
+import { sceneAnchor } from "./adventureMarkdown";
 import { useStore } from "./store";
 import { Body, Notes, Checks } from "./Reader";
 import { Atlas } from "./Atlas";
@@ -41,23 +42,30 @@ export function Session({
   revisit: number;
 }) {
   const list = scenes.filter((p) => p.session === page.id);
-  const current = byId[route]?.session ? route : "";
-  const tab = route.split("/")[1] || (list.length ? "scenes" : "overview");
+  const [id, section] = route.split("/");
+  const current = byId[id]?.session ? id : "";
+  const tab = current
+    ? "scenes"
+    : section || (list.length ? "scenes" : "overview");
   const [expanded, set] = useState<string[]>([current || list[0]?.id]);
+  const [quickOnly, setQuickOnly] = useState(false);
   const { data, save } = useStore();
   const complete = list.filter((p) => data.checks[p.id]).length;
   const index = sessions.indexOf(page);
-  useEffect(() => {
+  // Commit the expanded scene before looking up its heading on the next frame.
+  useLayoutEffect(() => {
     if (current) {
       set((prev) => (prev.includes(current) ? prev : [...prev, current]));
-      const frame = requestAnimationFrame(() =>
-        document
-          .getElementById("scene-" + current)
-          ?.scrollIntoView({ block: "start" }),
-      );
+      const frame = requestAnimationFrame(() => {
+        const target =
+          document.getElementById(sceneAnchor(current, section)) ??
+          document.getElementById(sceneAnchor(current));
+        target?.focus({ preventScroll: true });
+        target?.scrollIntoView({ block: "start" });
+      });
       return () => cancelAnimationFrame(frame);
     }
-  }, [current, revisit]);
+  }, [current, section, revisit]);
   return (
     <>
       <div className="hero">
@@ -124,14 +132,30 @@ export function Session({
                   {complete} / {list.length}
                 </small>
               </div>
+              <button
+                className="quickFilter"
+                aria-pressed={quickOnly}
+                onClick={() => setQuickOnly(!quickOnly)}
+              >
+                <span aria-hidden="true" />
+                Quick Notes only
+              </button>
               <div className="actions">
-                <button onClick={() => set(list.map((p) => p.id))}>
+                <button
+                  aria-label="Expand all"
+                  title="Expand all"
+                  onClick={() => set(list.map((p) => p.id))}
+                >
                   <ChevronsUpDown />
-                  Expand all
+                  <span>Expand all</span>
                 </button>
-                <button onClick={() => set([])}>
+                <button
+                  aria-label="Collapse all"
+                  title="Collapse all"
+                  onClick={() => set([])}
+                >
                   <ChevronsDownUp />
-                  Collapse all
+                  <span>Collapse all</span>
                 </button>
               </div>
             </div>
@@ -146,7 +170,8 @@ export function Session({
               return (
                 <article
                   key={p.id}
-                  id={"scene-" + p.id}
+                  id={sceneAnchor(p.id)}
+                  tabIndex={-1}
                   className={
                     "scene " + (active ? "opened " : "") + (done ? "done" : "")
                   }
@@ -194,7 +219,7 @@ export function Session({
                   </div>
                   {active && (
                     <div className="sceneBody">
-                      <Body page={p} />
+                      <Body page={p} quickOnly={quickOnly} />
                       <div className="row sceneFoot">
                         <a href={"#" + p.id}>
                           <LinkIcon size={15} />

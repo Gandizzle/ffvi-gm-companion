@@ -4,6 +4,9 @@ title: Brother Eugene
 status: Established PC
 ---
 
+> [!NPC]
+> **Session 1 prep** · Recovering at [the elder’s house](#S01-A1/party). Save [the first miracle](#magic) for his player. No extra unlock roll.
+
 FFVI counterpart: Cyan.
 
 - Seraph.

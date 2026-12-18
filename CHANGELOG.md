@@ -1,5 +1,12 @@
 # Campaign changelog
 
+## Session 1 review · Quick Notes and continuity
+
+- Added a Quick Notes only view, four labeled GM box types alongside read-aloud narration, and links into specific parts of a scene.
+- Connected the blackout, rescue signal, Arvis’s diversion and the elder’s steam bargain to the yard’s departure. Accounted for the three suits, the surviving pilot, the recovery crew and the safe road south. The [yard](campaign/sessions/01-escape-from-narshe/A3.md) and its map now include the flatcar and separate mine cart line.
+- Added ways to arrive late, bargain, change the loading plan, leave without intervening and approach Figaro with Torvak or captured armor. These remain working alternatives. Session 0 is unchanged and the missing soldier’s fate remains open.
+- Started [Campaign Creation Best Practices](campaign/creation-best-practices.md) and linked it from the Campaign Bible, standing instructions and prep template.
+
 ## Initial release · Escape from Narshe
 
 - Archived the supplied brief with player identifiers omitted. Established Session 0 as played history, ending at the shared blackout. The missing soldier’s fate and Aurelius’s memories remain open.
