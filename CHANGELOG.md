@@ -1,5 +1,10 @@
 # Campaign changelog
 
+## The Singing Road · Optional Session 1 scenario
+
+- Added a [Road to Figaro guide](campaign/sessions/01-escape-from-narshe/road/index.md), six linked encounters, five character profiles and a homebrew Rimeback Mother. The hunt can lead to the Imperial deserter. The rally offers a glimpse of a guest without deciding the airship character’s history.
+- Linked the detour from A4. The tab keeps its own completion count, shows the BLUF on collapsed cards and shares Quick Notes with the main scenes. No played events or earlier narration changed.
+
 ## Session 0 correction and Session 1 clarity pass
 
 - Recorded the GM’s clarification in the [prologue](campaign/sessions/00-prologue/index.md). Aurelius and one soldier went underground on foot. The other soldier guarded all three suits outside.

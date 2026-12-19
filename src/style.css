@@ -596,6 +596,29 @@ main {
   background: #111824;
   padding: 0 var(--pad);
 }
+.tabs.withRoad {
+  gap: clamp(4px, 1vw, 16px);
+  justify-content: space-between;
+}
+.roadGuide {
+  margin: 14px 0 22px;
+  scroll-margin-top: 62px;
+}
+.roadGuide .prose h2:first-child {
+  margin-top: 5px;
+}
+.sceneBluf {
+  padding: 12px clamp(14px, 1.6vw, 27px);
+  border-top: 1px solid var(--line);
+  color: #d9e4ee;
+  line-height: 1.45;
+}
+.sceneBluf strong {
+  font-size: 12px;
+  letter-spacing: 0.1em;
+  color: var(--gold);
+  margin-right: 6px;
+}
 .tabs a {
   height: 55px;
   position: relative;
@@ -1434,6 +1457,17 @@ dialog.focus section {
   }
   .searchBtn kbd {
     display: none;
+  }
+}
+@media (max-width: 740px) {
+  .withRoad.tabs svg {
+    display: none;
+  }
+  .withRoad.tabs a {
+    text-align: center;
+    font-size: clamp(13px, 3.6vw, 16px);
+    line-height: 1.1;
+    justify-content: center;
   }
 }
 @media (max-width: 640px) {

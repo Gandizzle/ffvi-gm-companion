@@ -21,7 +21,7 @@ import {
   ArrowUpCircle,
   TriangleAlert,
 } from "lucide-react";
-import { byId, scenes, sessions, groupTitles } from "./content";
+import { byId, scenes, roadScenes, sessions, groupTitles } from "./content";
 import { Provider, useStore } from "./store";
 import {
   Backups,
@@ -50,6 +50,7 @@ function Sidebar({
   close: () => void;
 }) {
   const { data, error } = useStore();
+  const onRoad = byId[route.split("/")[0]]?.track === "road";
   const nav = (links: [string, typeof Users][]) =>
     links.map(([id, Icon]) => (
       <a key={id} className={route === id ? "active" : ""} href={"#" + id}>
@@ -91,7 +92,15 @@ function Sidebar({
             </a>
             {session === s.id && (
               <div className="branches">
-                {scenes
+                {byId[s.id + "-road"] && (
+                  <a
+                    href={"#" + s.id + "-road"}
+                    className={route === s.id + "-road" ? "current" : ""}
+                  >
+                    <Route size={14} /> Road encounters
+                  </a>
+                )}
+                {(onRoad ? roadScenes : scenes)
                   .filter((p) => p.session === s.id)
                   .map((p, i) => (
                     <a
@@ -108,6 +117,7 @@ function Sidebar({
                       {p.title}
                     </a>
                   ))}
+                {onRoad && <a href={"#" + s.id + "/scenes"}>All main scenes</a>}
               </div>
             )}
           </div>

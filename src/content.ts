@@ -10,6 +10,8 @@ const schema = z
     duration: z.string().optional(),
     kind: z.string().optional(),
     session: z.string().optional(),
+    track: z.literal("road").optional(),
+    bluf: z.string().min(1).optional(),
     level: positive.optional(),
     party: strings.optional(),
     location: z.string().optional(),
@@ -49,7 +51,11 @@ export const byId: Record<string, Page> = Object.fromEntries(
   pages.map((p) => [p.id, p]),
 );
 export const sessions = pages.filter((p) => /^S\d+$/.test(p.id));
-export const scenes = pages.filter((p) => p.session);
+// Optional journeys have their own progress. Never count them toward core scenes.
+export const scenes = pages.filter((p) => p.session && !p.track);
+export const roadScenes = pages.filter(
+  (p) => p.track === "road" && p.id !== p.session + "-road",
+);
 export const library = [
   "overview",
   "lore",

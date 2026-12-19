@@ -38,6 +38,10 @@ Use complete sentences in every box. Name the person acting and what changes. Ex
 
 Give a scene’s level-two or level-three heading a unique key like `{#parley}` at the end, using lowercase letters, numbers and hyphens. Link with `[negotiate](#S01-A3/parley)`. Keep the key stable when titles change. Test from a different scene while the destination is collapsed. The engine handles the markup in src/adventureMarkdown.ts.
 
+## Optional road encounters
+
+Use [the Session 1 road folder](../campaign/sessions/01-escape-from-narshe/road) as a model. The guide has ID `S01-road`. It and the individual encounter files have `session: S01` and `track: road`. The guide title labels the extra tab. Use permanent IDs such as `S01-R3` for each encounter and include a one-sentence `bluf` in its frontmatter. The summary stays visible when collapsed. Road checkmarks are independent of the main scene count. Link directly to the guide or a heading such as `[the spectator](#S01-R6/sighting)`.
+
 ## Engine and storage
 
 The Vite plugin in vite.config.ts turns frontmatter and Markdown into bundled data, validated in src/content.ts. Session.tsx renders the adventure, Reader.tsx renders references and records, Tools.tsx runs the GM controls and Atlas.tsx contains maps and presentation. The final build generates a self-contained service worker from src/worker.js. Its version covers files and worker logic.

@@ -19,8 +19,9 @@ import {
   ChevronRight,
   ChevronLeft,
   Link as LinkIcon,
+  Route,
 } from "lucide-react";
-import { type Page, byId, sessions, scenes } from "./content";
+import { type Page, byId, sessions, scenes, roadScenes } from "./content";
 import { sceneAnchor } from "./adventureMarkdown";
 import { useStore } from "./store";
 import { Body, Notes, Checks } from "./Reader";
@@ -29,6 +30,7 @@ import { Atlas } from "./Atlas";
 const tabs = [
   ["overview", "Overview", LayoutList],
   ["scenes", "Scenes", BookOpen],
+  ["road", "Road", Route],
   ["map", "Map", MapIcon],
   ["notes", "Notes", NotebookPen],
 ] as const;
@@ -41,19 +43,33 @@ export function Session({
   route: string;
   revisit: number;
 }) {
-  const list = scenes.filter((p) => p.session === page.id);
   const [id, section] = route.split("/");
+  const guide = byId[page.id + "-road"];
+  const onRoad = byId[id]?.track === "road";
+  const list = (onRoad ? roadScenes : scenes).filter(
+    (p) => p.session === page.id,
+  );
   const current = byId[id]?.session ? id : "";
-  const tab = current
-    ? "scenes"
-    : section || (list.length ? "scenes" : "overview");
-  const [expanded, set] = useState<string[]>([current || list[0]?.id]);
+  const tab = onRoad
+    ? "road"
+    : current
+      ? "scenes"
+      : section || (list.length ? "scenes" : "overview");
+  const [expanded, set] = useState<string[]>(() =>
+    current ? [current] : list.slice(0, 1).map((p) => p.id),
+  );
   const [quickOnly, setQuickOnly] = useState(false);
   const { data, save } = useStore();
   const complete = list.filter((p) => data.checks[p.id]).length;
   const index = sessions.indexOf(page);
   // Commit the expanded scene before looking up its heading on the next frame.
   useLayoutEffect(() => {
+    if (current && current === guide?.id && !section) {
+      const link = document.getElementById("road-tab");
+      link?.focus({ preventScroll: true });
+      link?.scrollIntoView({ block: "start" });
+      return;
+    }
     if (current) {
       set((prev) => (prev.includes(current) ? prev : [...prev, current]));
       const frame = requestAnimationFrame(() => {
@@ -65,7 +81,7 @@ export function Session({
       });
       return () => cancelAnimationFrame(frame);
     }
-  }, [current, section, revisit]);
+  }, [current, section, revisit, guide]);
   return (
     <>
       <div className="hero">
@@ -100,17 +116,20 @@ export function Session({
           </div>
         </div>
       </div>
-      <nav className="tabs">
+      <nav className={"tabs" + (guide ? " withRoad" : "")}>
         {tabs
+          .filter(([id]) => id !== "road" || guide)
           .filter(([id]) => list.length || !["scenes", "map"].includes(id))
           .map(([id, label, Icon]) => (
             <a
               key={id}
+              id={id === "road" ? "road-tab" : undefined}
+              aria-current={tab === id ? "page" : undefined}
               className={tab === id ? "selected" : ""}
-              href={"#" + page.id + "/" + id}
+              href={id === "road" ? "#" + guide.id : "#" + page.id + "/" + id}
             >
               <Icon />
-              {label}
+              {id === "road" ? guide.title : label}
             </a>
           ))}
       </nav>
@@ -123,11 +142,11 @@ export function Session({
         )}
         {tab === "notes" && <Notes session={page} />}
         {tab === "map" && <Atlas />}
-        {tab === "scenes" && (
+        {(tab === "scenes" || (onRoad && guide)) && (
           <>
             <div className="sceneBar row">
               <div className="sceneProgress">
-                <span className="caps">Scenes</span>
+                <span className="caps">{onRoad ? "Road" : "Scenes"}</span>
                 <small>
                   {complete} / {list.length}
                 </small>
@@ -144,7 +163,11 @@ export function Session({
                 <button
                   aria-label="Expand all"
                   title="Expand all"
-                  onClick={() => set(list.map((p) => p.id))}
+                  onClick={() =>
+                    set((prev) => [
+                      ...new Set([...prev, ...list.map((p) => p.id)]),
+                    ])
+                  }
                 >
                   <ChevronsUpDown />
                   <span>Expand all</span>
@@ -152,13 +175,29 @@ export function Session({
                 <button
                   aria-label="Collapse all"
                   title="Collapse all"
-                  onClick={() => set([])}
+                  onClick={() =>
+                    set((prev) =>
+                      prev.filter((id) => !list.some((p) => p.id === id)),
+                    )
+                  }
                 >
                   <ChevronsDownUp />
                   <span>Collapse all</span>
                 </button>
               </div>
             </div>
+            {onRoad && (
+              <section
+                className="roadGuide"
+                id={sceneAnchor(guide.id)}
+                tabIndex={-1}
+              >
+                <div className="caps">
+                  {guide.status} · {guide.location}
+                </div>
+                <Body page={guide} quickOnly={quickOnly} />
+              </section>
+            )}
             {list.map((p) => {
               const active = expanded.includes(p.id);
               const done = data.checks[p.id];
@@ -217,6 +256,11 @@ export function Session({
                       {done ? <CircleCheck /> : <Circle />}
                     </button>
                   </div>
+                  {p.bluf && (
+                    <div className="sceneBluf">
+                      <strong>BLUF</strong> {p.bluf}
+                    </div>
+                  )}
                   {active && (
                     <div className="sceneBody">
                       <Body page={p} quickOnly={quickOnly} />

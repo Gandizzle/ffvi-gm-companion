@@ -3,6 +3,7 @@ import {
   pages,
   byId,
   scenes,
+  roadScenes,
   library,
   groupTitles,
   search,
@@ -100,4 +101,23 @@ it("rejects malformed or incompatible saves", () => {
     expect(() => decode(JSON.stringify({ ...s, ...bad }))).toThrow();
   }
   expect(() => decode("{")).toThrow();
+});
+
+it("keeps the road optional and every detour playable in Quick Notes", () => {
+  const road = roadScenes.filter((p) => p.session === "S01");
+  expect(road.map((p) => p.id)).toEqual([
+    "S01-R1",
+    "S01-R2",
+    "S01-R3",
+    "S01-R4",
+    "S01-R5",
+    "S01-R6",
+  ]);
+  for (const p of roadScenes) {
+    expect(byId[p.session + "-road"]?.track).toBe("road");
+    expect(p.bluf, p.id).toBeTruthy();
+    expect(p.body, p.id).toMatch(/^> \[!GM\]$/m);
+    expect(p.body, p.id).toMatch(/^> (?!\[!).+/m);
+    expect(p.body, p.id).toMatch(/^> \[!PRESSURE\]$/m);
+  }
 });

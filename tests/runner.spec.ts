@@ -237,3 +237,70 @@ test("cached production shell and deep links work offline", async ({
   await p.getByText("The Road to Figaro", { exact: true }).first().click();
   await expect(p.locator("main")).toContainText("last crest of the dune");
 });
+
+test("road detours are optional, linked and tracked independently", async ({
+  page: p,
+}) => {
+  await p.goto("./#S01");
+  await p
+    .locator(".tabs")
+    .getByRole("link", { name: "Road to Figaro" })
+    .click();
+  await expect(p.locator(".sceneBluf")).toHaveCount(6);
+  await expect(p.locator(".sceneBody")).toHaveCount(0);
+  await expect(p.locator(".sceneProgress")).toContainText("0 / 6");
+  await btn(p, "Quick Notes only").click();
+  await p.getByRole("link", { name: "the bounty", exact: true }).click();
+  const trap = p.locator("#scene-S01-R3");
+  await expect(trap.locator(".sceneHead")).toBeInViewport();
+  await expect(trap.locator(".sceneBluf")).toBeVisible();
+  await trap.getByRole("button", { name: "Oren", exact: true }).click();
+  const profile = p.getByRole("dialog", { name: "Oren Lark" });
+  await profile
+    .getByRole("link", { name: "The Man Who Wanted to Be Forgotten" })
+    .click();
+  await expect(p.locator("#scene-S01-R4-witness")).toBeInViewport();
+  await expect(btn(p, "Quick Notes only")).toHaveAttribute(
+    "aria-pressed",
+    "true",
+  );
+  await btn(p, "Complete The Man Who Wanted to Be Forgotten").click();
+  await p.reload();
+  await expect(p.locator(".sceneProgress")).toContainText("1 / 6");
+  await p
+    .locator(".tabs")
+    .getByRole("link", { name: "Scenes", exact: true })
+    .click();
+  await expect(p.locator(".sceneProgress")).toContainText("0 / 4");
+  await expect(p.locator(".scene")).toHaveCount(4);
+  await p.goto("./#S02");
+  await expect(p.locator(".tabs a[href='#S01-road']")).toHaveCount(0);
+});
+
+test("phone opens the rally from A4 and returns to the castle greeting", async ({
+  page: p,
+}) => {
+  await p.setViewportSize({ width: 320, height: 710 });
+  await p.goto("./#S01-A4/road");
+  await btn(p, "Quick Notes only").click();
+  await p.getByRole("link", { name: "the rally sighting" }).click();
+  await expect(p.locator("#scene-S01-R6-sighting")).toBeInViewport();
+  await btn(p, "Expand all").click();
+  await expect(p.locator(".sceneBody")).toHaveCount(6);
+  for (const scene of await p.locator(".scene").all()) {
+    await expect(scene.locator(".sceneBluf")).toBeVisible();
+    await expect(scene.locator("blockquote").first()).toBeVisible();
+  }
+  expect(
+    await p.locator("main").evaluate((el) => el.scrollWidth - el.clientWidth),
+  ).toBe(0);
+  await p
+    .locator("#scene-S01-R6")
+    .getByRole("link", { name: "Castle Figaro", exact: true })
+    .click();
+  await expect(p.locator("#scene-S01-A4-gates")).toBeInViewport();
+  await expect(btn(p, "Quick Notes only")).toHaveAttribute(
+    "aria-pressed",
+    "true",
+  );
+});
