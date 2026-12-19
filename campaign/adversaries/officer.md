@@ -13,7 +13,7 @@ stats:
 ---
 
 > [!NPC]
-> **[Voss](#voss)** wants the subject alive, the papers intact and a report he can defend to Kefka. [Offer terms](#S01-A3/parley) if the crew has something to gain.
+> **[Voss](#voss) wants Aurelius alive.** If he can’t bring Aurelius back, he needs evidence to show Kefka. He’ll [trade Arvis for the crown](#S01-A3/parley) and protect his written orders.
 
 **Close Ranks — Action.** Mark a Stress to direct one willing soldier within Close to move up to Close to shield an exit or escort a prisoner. No attack. A prisoner held by the party cannot simply be taken.
 

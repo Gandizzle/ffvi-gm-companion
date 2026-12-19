@@ -21,20 +21,20 @@ Start at the last played event. What follows from it? What gets in the way? Acco
 Stable ID · type · minutes · trigger · NPC motives and knowledge · visible opportunities · environmental features · clues and delivery · optional rolls and consequences · alternatives and bypasses · spotlight · exits · design notes
 
 > [!GM]
-> Trigger, purpose, what to ask and what to give freely. Link the immediate alternatives.
+> Tell the GM when to use this cue, what to ask and what to reveal freely. Link the immediate alternatives.
 
-> Exact read-aloud narration. Include a person, an object and something changing.
+> A miner braces a timber with his shoulder. The beam shifts and a shower of grit rattles off his helmet. “Can someone pass me that jack?”
 
 > [!PLACE]
-> Visible opportunities, hidden details, clues and exits.
+> Describe a feature the party can use, what a closer look reveals and where each exit leads.
 
 > [!NPC]
-> Who wants what? What can they know? How can they be persuaded?
+> Name the person, what they want and what they know. What could change their mind?
 
 > [!PRESSURE]
-> Warning, next consequence, ways to delay or prevent it.
+> Show the warning before the consequence. Explain what the party can do to delay or prevent it.
 
-Use only the boxes this scene needs. Write the deeper explanation in plain text close to each cue. Walk through an early arrival, a late arrival and a bypass. Update the next scene for the results.
+Replace the example narration and instructions with the boxes this scene needs. Use the names the players know and write complete sentences. Write the deeper explanation in plain text close to each cue. Hide the prep and follow a link into the middle of the scene. Walk through an early arrival, a late arrival and a bypass. Update the next scene for the results.
 
 ## At the table
 

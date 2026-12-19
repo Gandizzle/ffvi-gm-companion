@@ -14,18 +14,18 @@ clock:
 ---
 
 > [!GM]
-> **Before a fight** · Check [who can see Aurelius](#S01-A3/recognition) and [where Arvis is](#S01-A3/departure). Voss can [make a deal](#S01-A3/parley). [Map](#atlas) · [Rules](#rules)
+> **Before a fight**, check [who can identify Aurelius](#S01-A3/recognition) and [where Arvis is](#S01-A3/departure). Use [the map](#atlas) to point out cover and exits. Give Voss a chance to [make a deal](#S01-A3/parley).
 
-Daggerheart uses the spotlight. Let the players act on clear openings. Point out the detachment, the suit’s current state and the rail exit before threatening anyone. The crew must get the witness and the leaking machine aboard before losing steam. A confirmed chance to recover Vesper alive takes priority. Victory may mean buying one minute, getting a signature or making off with the papers.
+Daggerheart uses the [spotlight](#rules). Let the players act on clear openings. Point out the soldiers, the suit’s current state and the rail exit before threatening anyone. The crew needs steam to load the suit. If they run out, they can still take Arvis east. A chance to recover Aurelius alive takes priority over both. Victory may mean buying one minute, getting a signature or making off with the papers.
 
 ## Scale to the party
 
 The SRD baseline is 3 × PCs + 2 Battle Points. Subtract one for a shorter fight. Here the opposition includes a Leader or Bruiser. Spend **below** that adjusted guideline to leave space for the moving machinery and novice PCs.
 
 > [!PRESSURE]
-> **Two PCs** · [G1](#infantry) and [Voss](#officer) for 5 points. G2 escorts Arvis or guards the car. [Armor](#armor) alone for 4 if the soldiers withdraw.
+> **For two PCs**, use [Voss](#officer) and [one guard](#infantry) for 5 Battle Points. The other guard escorts Arvis or guards the car. If the soldiers withdraw, [the suit](#armor) can fight alone for 4 points.
 >
-> **Three with Torvak** · Add G2 for 7 if available. Armor with at most one guard for 6 during retreat. Give the king space to speak first.
+> **If Torvak joins as a third PC**, let him speak first. A second guard brings the fight to 7 points. If the suit covers the retreat, pair it with at most one guard for 6 points.
 
 The shorter budgets are 7 for two and 10 for three. The officer costs 3, each guard 2 and the suit 4. If they approach the shed, G2 can answer the threat while G1 secures the train. Keep the suit environmental until a pilot can actually fight. A struggling party does not need a second wave. [Return to the confrontation](#S01-A3/conflict).
 

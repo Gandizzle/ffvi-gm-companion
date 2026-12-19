@@ -13,7 +13,7 @@ stats:
 ---
 
 > [!NPC]
-> **Infantry** · Follow orders, bring Vesper back alive, protect fellow soldiers, survive. Only the returning pilot knows his face at first.
+> **The guards must take Aurelius alive.** At first, only the pilot [recognizes him](#S01-A3/recognition). If they lose contact with Voss, the guards focus on getting each other out safely.
 
 **Detain — Action.** Mark a Stress to attempt a grapple in Melee. The target makes a Strength or Agility Reaction Roll (11). On a failure, they are Restrained until the soldier releases them, is forced away or someone breaks the grip. Under pressure, a Strength or Finesse action against Difficulty 11 can free them. This move deals no damage.
 

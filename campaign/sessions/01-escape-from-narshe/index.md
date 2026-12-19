@@ -10,9 +10,9 @@ party:
 - Gridder
 checks:
   memory: Agree on Aurelius’s memories and control boundaries.
-  attendance: Check Torvak’s attendance. Hold Eugene’s miracle.
+  attendance: Check whether Torvak’s player can join. Save Eugene’s first miracle for his player.
   exit: Trace the south road around the yard. Locate Marta and the hidden letter.
-  yard: Check the steam bargain, yard map, directive and departure clock.
+  yard: Locate all three suits and review the steam bargain, yard map, directive and departure clock.
   roster: Match active enemies to attendance. Check carried Fear.
   clues: Review foreshadowing and continuity questions.
 questions:
@@ -22,7 +22,7 @@ questions:
 - How did the party’s actions affect the elder’s bargain and Narshe’s trust?
 - Has Gridder revealed his Returner affiliation?
 - What did they learn about Doma?
-- Who has the crown, letter, orders and any working armor?
+- Who has the crown, letter and orders? Where did each of the three suits end up?
 - Which NPCs or mysteries interested them?
 - What promises, debts, or enemies were created?
 - What destination and next move did they choose? How might absent PCs rejoin?
@@ -38,7 +38,9 @@ questions:
 ## At a glance
 
 > [!NPC]
-> **Aurelius** chooses his first free act. **Gridder** decides what to disclose about his contact. **Torvak** can intervene if present remotely. Hold Eugene’s miracle and the airship PC’s introduction for their players.
+> Ask **Aurelius** what he does first now that he is free. Tell **Gridder** privately that Arvis is his Returner contact and let him decide who else to tell.
+>
+> If **Torvak’s** player joins remotely, give him a chance to negotiate. Save Eugene’s first miracle and the airship character’s introduction for their players.
 
 - Starting location: Elder's residence in Narshe.
 - Intended ending: Front gates of Castle Figaro.
@@ -50,27 +52,34 @@ questions:
 ## Play in any order
 
 > [!PLACE]
-> - [Elder’s fire](#S01-A1) · Crown, gear, witnesses and the [terms of the bargain](#S01-A1/bargain).
-> - [Square](#S01-A2/square) · Search the [workshop](#S01-A2/workshop), question the watch or revisit the [sealed mines](#S01-A2/mines).
-> - **East** · [Scout the yard](#S01-A3), [bargain](#S01-A3/parley) or [intervene](#S01-A3/openings). Check the [departure stage](#S01-A3/departure) first.
-> - **South** · [Marta’s wagon](#S01-A2/caravan) or [leave independently](#S01-A4). They may also stay or choose another destination.
+> - At the [elder’s house](#S01-A1), the party can collect their gear, examine the crown and ask [why the elder gave the Empire steam](#S01-A1/bargain).
+> - In town, they can question the [watch](#S01-A2/square), search [Arvis’s workshop](#S01-A2/workshop) or inspect the [two suits outside the mine](#S01-A2/mines).
+> - If they go east, check [how far loading has progressed](#S01-A3/departure) before they [scout the yard](#S01-A3), [negotiate](#S01-A3/parley) or [sneak in](#S01-A3/openings).
+> - If they go south, they can take [Marta’s wagon](#S01-A2/caravan) or [set out on foot](#S01-A4). They can also stay in Narshe or choose another destination.
 
 > [!PRESSURE]
-> **If no one intervenes**, Voss takes Arvis and the suit east at the shift bell. At the post he can request a search party. No one has identified a Returner or learned the PCs’ route. A confirmed sighting of Aurelius changes Voss’s orders immediately.
+> **If no one intervenes**, Lieutenant Voss takes Arvis and the damaged suit east by rail at the shift bell. He can request a search party once he reaches the post. So far, his crew has no idea which road the party will take.
 
 ## What happened during the blackout
 
 Everything after [the flash](#S00) is working preparation. Allow several hours between the flash and the awakening. Only the arrest happened within the last hour.
 
-### Why send just three suits to Narshe?
+### Where are the three suits?
 
-The Empire sent a fast strike team to reach the frozen creature before Narshe could close the tunnels. Three armored riders could burn their way through a barricade. A recovery train and infantry would have advertised the approach. [Lieutenant Voss](#voss) and two soldiers stayed at the nearest Imperial rail post to the east, with a powered flatcar for hauling disabled armor. Voss carried sealed contingency orders in case Vesper made contact and the Empire lost control of him.
+> [!PLACE]
+> **At the end of the [prologue](#S00), all three suits were outside.** Aurelius and one soldier went in on foot with the others. The second soldier guarded the armor.
+>
+> **When the party wakes up**, fallen timbers pin two suits outside the [mine entrance](#S01-A2/mines). The guard drove his leaking suit to the [freight yard](#S01-A3). He’s the pilot the party can meet there.
 
-The flash killed the lamps underground. The two suits below went cold. A pressure line burst on the third, outside. Its pilot saw the mine mouth light up and got no answer when he called down. With the suit losing pressure, he risked stranding the last machine underground if he went in alone. He limped it down to the old freight yard and fired the recovery flare where the post could see it. Only when Voss arrived did the pilot tell him about the king, the party below and the flash. He never saw anyone come out.
+The Empire sent three armored riders to reach the frozen creature before Narshe could close the tunnels. The riders could break through a barricade. Bringing a train and infantry would have advertised their approach. [Lieutenant Voss](#voss) and two guards waited at the nearest Imperial rail post to the east with a motorized flatcar for hauling disabled armor. Voss had sealed orders to open if Aurelius made contact and the Empire lost control of him.
+
+When the mine mouth lit up, the timber frame over the entrance came down. It trapped the two empty suits and tore a steam line on the guard’s machine. The guard called into the rubble and heard nothing. He couldn’t clear the entrance alone. He drove to the freight yard while he still had pressure and fired a recovery flare in sight of the post. The watch saw him pass.
+
+Voss brought the flatcar and both guards. The pilot told him who went inside, including King Torvak, and what he had seen from outside. He never saw the rescue. Clearing the entrance would take a mining crew, and the flatcar has room for one suit. Voss left the two pinned machines for a later expedition.
 
 ### Why the party is in the elder’s house
 
-The miners knew a foot passage around the stalled machines. They found four unconscious people beside the still-frozen creature and no trace of the soldier who went in. They brought the four up the service lift. The foreman barred access while crews checked the damaged works. The two suits are still below. The missing soldier’s fate remains open.
+The miners reached the chamber by a side passage. They found the four companions unconscious beside the still-frozen creature and no trace of the soldier who went in. They brought the four up a separate service lift that opens above the square. Its brakes slipped on the way up, so the foreman shut it down and posted a lookout at the side passage. The missing soldier’s fate remains open.
 
 The elder had a fire, spare rooms for the trade delegation and a watch to protect the injured, including a visiting king. He wanted to hear the rider’s own account before handing him over to anyone. The cracked crown was sparking against Aurelius’s skin, so the miners fetched [Arvis](#arvis), a local mechanic. He cut the band and left the crown on the mantel. He kept one severed brass contact bearing an Imperial stamp to show the Returners.
 
@@ -91,16 +100,18 @@ The bargain gives Voss a way to bring the mechanic back for questioning and requ
 ## What can change the plan
 
 > [!GM]
-> - **Live recovery** · The elder heard the demand. Only someone who gets [the orders](#directive) learns their full wording.
-> - **Vesper in sight** · Voss stops loading and seeks a live surrender. [Play recognition](#S01-A3/recognition) only for someone who knows his face.
-> - **Too late for the shed** · Check [the rail line](#S01-A3/departure). Never put Arvis back in a building he has left.
-> - **On the way out** · Check [who saw what](#S01-A4/outcomes), [clues delivered](#foreshadowing) and the [session record](#records).
+> - **If the party asks who’s after Aurelius**, the elder heard Imperial Research wants him alive. The [written orders](#S01-A3/orders) name the destination and the general in charge.
+> - **If someone [identifies Aurelius](#S01-A3/recognition)** and alerts Voss, he stops loading and calls for Aurelius to surrender.
+> - **If the shed is empty**, check [where the guards took Arvis](#S01-A3/departure) before describing the yard.
+> - **When the party leaves**, record [who saw what](#S01-A4/outcomes) and [which clues the players found](#foreshadowing) in the [session notes](#records).
 
 An accusation can draw a patrol’s attention. It takes a credible identification or usable evidence to change Imperial plans. Keep [the yard map](#atlas) and [combat plans](#tactics) handy if the party intervenes.
 
 ## Pacing
 
 > [!GM]
-> **Four hours** · Awakening 25 min · Town 40 · Scouting 25 · Break 10 · Yard or alternate resolution 80 · Escape and conversation 25 · Gates 5 · Spare 30.
+> **For a four-hour session**, allow 25 minutes at the elder’s house, 40 in town and 25 to scout. Take a 10-minute break.
+>
+> Allow 80 minutes for the rescue or the party’s alternative, 25 for the road and 5 at the gates. That leaves 30 minutes to spare.
 
 Cut the mines and the ravine first. Keep the conversation on the road even if the yard runs long. A break or a planning discussion costs no fictional time. If the party leaves early, let them spend the time on a choice they care about or finish early. Finish with the questions in Notes.

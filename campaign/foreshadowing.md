@@ -14,8 +14,8 @@ checks:
 ---
 
 > [!GM]
-> - **Research** · The [elder’s account](#S01-A1/bargain) works even on immediate departure. [The written order](#S01-A3/orders) adds Vector and Kefka.
-> - **Doma** · Compare the [workshop map](#S01-A2/workshop) with [Marta’s rumors](#S01-A2/caravan).
-> - **Magic** · [Unidentified residue](#S01-A2/workshop) and the [mine incident](#S01-A2/mines) invite questions. Let them remain questions.
+> - **Imperial Research** wants Aurelius alive. The [elder](#S01-A1/bargain) can reveal this even if the party leaves immediately. [The directive](#S01-A3/orders) names Vector and Kefka.
+> - **Troops are gathering near Doma.** The [map in Arvis’s workshop](#S01-A2/workshop) backs up [what Marta has heard](#S01-A2/caravan).
+> - **Keep the magic mysterious.** Describe the [crystals in the crown](#S01-A2/crown) and the [hum in the mine](#S01-A2/descent) without explaining what caused them.
 
 Record delivery when the players encounter each clue. Use another credible source if a scene is bypassed. A clue is not a conclusion. Do not hide essential information behind mandatory successful rolls.

@@ -13,7 +13,7 @@ stats:
 ---
 
 > [!PRESSURE]
-> **Cover withdrawal.** Starts inactive, leaking steam. Only use these stats once a pilot engages. The crew can abandon a failing machine. [Yard complications](#S01-A3/conflict).
+> **The pilot’s suit at the [freight yard](#S01-A3/conflict) is idle and leaking steam.** Use these stats when the pilot joins the fight. He’ll cover the crew’s retreat and abandon the machine if it fails.
 
 **Mechanical Stomp — Action.** Attack one target in Melee. On a hit deal 1d6+2 physical damage and push them to Very Close. Leave a route to safety.
 

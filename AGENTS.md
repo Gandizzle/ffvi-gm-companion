@@ -23,7 +23,7 @@ Read this file first. The repository is authoritative. Start with README.md, CHA
 ### Campaign preparation
 
 - Read [Campaign Creation Best Practices](campaign/creation-best-practices.md) before preparing or reviewing a session. Keep it current with GM feedback and useful lessons you identify yourself. Label the source and include a concrete example. Recording a lesson does not authorize turning a brainstorm into campaign events.
-- Write compact, labeled Quick Notes for live use and ordinary prose for deeper prep. Keep spoken narration free of GM instructions. Link decision points directly to the relevant sections. Test with the prep hidden.
+- Write compact, labeled Quick Notes in complete sentences and use ordinary prose for deeper prep. Use familiar names and explain aliases when they appear. Keep spoken narration free of GM instructions. Link decision points directly to the relevant sections. Test each destination with the prep hidden.
 - Check each scene and the transitions using “therefore” or “but.” Trace motives, information, leverage, travel, inventory, the unattended timeline and how choices alter later scenes. Check shared records, maps and clocks for consistency.
 
 ### Git workflow

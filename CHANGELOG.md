@@ -1,5 +1,12 @@
 # Campaign changelog
 
+## Session 0 correction and Session 1 clarity pass
+
+- Recorded the GM’s clarification in the [prologue](campaign/sessions/00-prologue/index.md). Aurelius and one soldier went underground on foot. The other soldier guarded all three suits outside.
+- Updated the [mine](campaign/sessions/01-escape-from-narshe/A2.md), the elder’s account and the yard. In working prep, fallen timbers pin two suits outside. The guard drives his leaking suit to the yard. The rescue, salvage options and what the pilot can recognize follow from those positions.
+- Rewrote Quick Notes in complete sentences and added direct links to the crown, the descent and the alternative gate greetings. The notes explain the directive’s use of Aurelius’s surname, Vesper. The original handout and all eight original narration passages are unchanged.
+- Added the feedback and examples to [Campaign Creation Best Practices](campaign/creation-best-practices.md), the session template and the authoring instructions.
+
 ## Session 1 review · Quick Notes and continuity
 
 - Added a Quick Notes only view, four labeled GM box types alongside read-aloud narration, and links into specific parts of a scene.

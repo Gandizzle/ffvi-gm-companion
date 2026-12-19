@@ -5,7 +5,7 @@ status: Established PC
 ---
 
 > [!NPC]
-> **Session 1 prep** · Recovering at [the elder’s house](#S01-A1/party). Save [the first miracle](#magic) for his player. No extra unlock roll.
+> **Eugene** is recovering at [the elder’s house](#S01-A1/party). Save [his first miracle](#magic) for his player. He can use his class abilities without an extra roll to unlock them.
 
 FFVI counterpart: Cyan.
 

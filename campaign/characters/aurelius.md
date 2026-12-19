@@ -5,7 +5,9 @@ status: Established PC
 ---
 
 > [!NPC]
-> **Session 1 prep** · Let him decide what he remembers and [what he does first](#S01-A1/freedom). The others saw his strength. They have no confirmation of magic or his heritage.
+> **Vesper is Aurelius’s surname.** The [Imperial directive](#S01-A3/orders) calls him “subject Vesper.”
+>
+> Let Aurelius’s player decide what he remembers and [what he does first](#S01-A1/freedom). The others saw him punch the worm. They don’t yet know about his magic or his heritage.
 
 FFVI counterpart: Terra, but male.
 

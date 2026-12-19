@@ -5,7 +5,7 @@ status: Established PC
 ---
 
 > [!NPC]
-> **Session 1 prep** · Name Arvis privately. Gridder can spot [the cache](#S01-A2/workshop) or [signal his contact](#S01-A3/openings) without announcing his affiliation. Let him decide what to risk.
+> **Tell Gridder privately that Arvis is his Returner contact.** He can find [the hidden letter](#S01-A2/workshop) or [signal Arvis](#S01-A3/openings) without revealing his ties to the Returners. Let him decide whom to trust.
 
 FFVI counterpart: Locke.
 

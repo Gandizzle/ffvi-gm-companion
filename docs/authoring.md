@@ -27,12 +27,14 @@ Keep unboxed prose for prep. The Scenes switch hides that prose while keeping he
 > “You want your mechanic. I need to account for a missing subject.”
 
 > [!GM]
-> If Vesper is in sight, jump to [recognition](#S01-A3/recognition).
+> If the pilot recognizes Aurelius, give the party a chance to [stop him from raising the alarm](#S01-A3/recognition).
 
 Explain the reasons for his decision here in ordinary prep text.
 ```
 
 Use `[!GM]` for the GM’s next action, `[!PLACE]` for locations and clues, `[!NPC]` for character cues and `[!PRESSURE]` for time, threats and consequences. A bare quoted line between quoted paragraphs keeps them in one box. Check both display modes and keep handouts free of GM notes.
+
+Use complete sentences in every box. Name the person acting and what changes. Explain unfamiliar names where they occur in a handout or quotation, using the adjacent GM note. Open each linked section with prep hidden and check that the cue works on its own.
 
 Give a scene’s level-two or level-three heading a unique key like `{#parley}` at the end, using lowercase letters, numbers and hyphens. Link with `[negotiate](#S01-A3/parley)`. Keep the key stable when titles change. Test from a different scene while the destination is collapsed. The engine handles the markup in src/adventureMarkdown.ts.
 

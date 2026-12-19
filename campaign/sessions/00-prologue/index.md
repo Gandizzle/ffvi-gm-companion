@@ -25,9 +25,9 @@ Eugene was seeking an audience with Torvak to establish an alliance between Doma
 
 Torvak negotiated with the Imperials using his royal position.
 
-Ultimately, all four player characters and one Imperial soldier entered the mines together.
+At the mine entrance, Aurelius and one Imperial soldier dismounted. They went into the mines on foot with Gridder, Torvak and Eugene.
 
-The other soldier remained outside with his Magitek armor.
+The other soldier stayed outside to guard all three suits of Magitek armor.
 
 Inside the mines, they encountered a giant worm-like monster.
 
